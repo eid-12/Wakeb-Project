@@ -4,6 +4,8 @@
 
 Base URL: https://maps.cloudbase.website/
 
+The public map supports place search in English and Arabic.
+
 Visitors can explore the public map and search for places. Saving favorites, reviewing account search history and submitting places require authentication. Private account records are not public documentation.
 
 ## Public pages

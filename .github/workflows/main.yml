@@ -9,6 +9,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+
+      - name: Check service change detection
+        run: node .github/scripts/changed-services.test.cjs
+
+      - name: Select services with changed source
+        id: changes
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: node .github/scripts/changed-services.cjs
 
       - name: Login to Docker Hub
         uses: docker/login-action@v2
@@ -17,6 +28,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           
       - name: Build frontend for runtime checks
+        if: steps.changes.outputs.frontend == 'true'
         uses: docker/build-push-action@v4
         with:
           context: ./client
@@ -29,9 +41,11 @@ jobs:
             VUE_APP_AUTH_API_URL=/api/auth
 
       - name: Check localized frontend runtime
+        if: steps.changes.outputs.frontend == 'true'
         run: bash client/scripts/smoke-locales.sh mapping-frontend:smoke
 
       - name: Build Frontend
+        if: steps.changes.outputs.frontend == 'true'
         uses: docker/build-push-action@v4
         with:
           context: ./client
@@ -47,6 +61,7 @@ jobs:
             VUE_APP_AUTH_API_URL=/api/auth
             
       - name: Build API Gateway
+        if: steps.changes.outputs.gateway == 'true'
         uses: docker/build-push-action@v4
         with:
           context: ./Backend/api-gateway
@@ -55,6 +70,7 @@ jobs:
 
 
       - name: Build Auth Service
+        if: steps.changes.outputs.auth == 'true'
         uses: docker/build-push-action@v4
         with:
           context: ./Backend/Auth-Service
@@ -62,6 +78,7 @@ jobs:
           tags: minipcer/auth-service:latest
 
       - name: Build User Service
+        if: steps.changes.outputs.user == 'true'
         uses: docker/build-push-action@v4
         with:
           context: ./Backend/User-Service
@@ -69,6 +86,7 @@ jobs:
           tags: minipcer/user-service:latest
 
       - name: Build Search Service
+        if: steps.changes.outputs.search == 'true'
         uses: docker/build-push-action@v4
         with:
           context: ./Backend/Search-Service
@@ -76,6 +94,7 @@ jobs:
           tags: minipcer/search-service:latest
 
       - name: Build Place Service
+        if: steps.changes.outputs.place == 'true'
         uses: docker/build-push-action@v4
         with:
           context: ./Backend/Place-Service
@@ -83,6 +102,7 @@ jobs:
           tags: minipcer/place-service:latest
 
       - name: Build SavedPlace Service
+        if: steps.changes.outputs.saved == 'true'
         uses: docker/build-push-action@v4
         with:
           context: ./Backend/SavedPlace-Service

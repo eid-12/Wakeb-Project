@@ -7,7 +7,6 @@
         <p class="logo">{{ text.brand }}</p>
       </div>
       <div class="navbar-right">
-        <a class="language-link" :href="otherLanguageURL" :lang="isArabic ? 'en' : 'ar'">{{ text.switchLanguage }}</a>
         <span v-if="showNavbarSuccess" class="status-message">{{ text.success }}</span>
           
           <button v-if="isLoggedIn" type="button" class="user-flag" @click="selectedMenu = 'settings'">
@@ -114,7 +113,7 @@
  * Imports
  *************************/
 import { ref, onMounted, watch, nextTick } from 'vue';
-import { text, isArabic, otherLanguageURL } from '@/public-site/locale';
+import { text, isArabic } from '@/public-site/locale';
 import leaflet from 'leaflet';
 import 'leaflet-routing-machine';
 import 'leaflet-routing-machine/dist/leaflet-routing-machine.css';

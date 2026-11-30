@@ -2,7 +2,6 @@
   <div class="welcome-overlay" :class="{ 'copy-ar': isArabic }" role="dialog" aria-modal="true" aria-labelledby="welcome-title" @keyup.esc="$emit('start')" tabindex="0">
     <div class="welcome-card">
       <h1 id="welcome-title">{{ text.heading }}</h1>
-      <a class="language-switch" :href="otherLanguageURL" :lang="isArabic ? 'en' : 'ar'">{{ text.switchLanguage }}</a>
       <p class="en lead">{{ text.lead }}</p>
       <hr class="divider" />
       <p class="en">{{ text.description }}</p>
@@ -16,7 +15,7 @@
   </div>
 </template>
 <script setup>
-import { text, isArabic, otherLanguageURL } from '@/public-site/locale';
+import { text, isArabic } from '@/public-site/locale';
 </script>
 <style scoped>
 .welcome-overlay {

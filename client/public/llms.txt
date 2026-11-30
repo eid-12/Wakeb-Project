@@ -1,0 +1,16 @@
+# Wakeb Maps
+
+> Wakeb Maps is an interactive mapping application for finding places, exploring maps and managing saved locations.
+
+Base URL: https://maps.cloudbase.website/
+
+Visitors can explore the public map and search for places. Saving favorites, reviewing account search history and submitting places require authentication. Private account records are not public documentation.
+
+## Public pages
+
+- [Wakeb Maps](https://maps.cloudbase.website/): English map and application overview.
+- [Arabic overview](https://maps.cloudbase.website/ar/): Arabic map and application overview.
+
+## Source and documentation
+
+- [Project repository](https://github.com/eid-12/Wakeb-Project): Source code, architecture and setup documentation.
